@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запис — Час на мову</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #f39c12;
+            --text-color: #2c3e50;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            background: #fff;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            font-style: italic;
+            color: #7f8c8d;
+            margin: 5px 0 0 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+        }
+
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 480px) {
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ЧАС НА МОВУ</h1>
+        <p class="subtitle">Приватна школа</p>
+    </header>
+
+    <form id="orderForm">
+        <div class="form-group">
+            <label for="fullname">Прізвище та Ім'я</label>
+            <input type="text" id="fullname" placeholder="Введіть ваше ПІБ" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Номер телефону</label>
+            <input type="tel" id="phone" placeholder="+380" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age-group">Вікова група (для кого навчання?)</label>
+            <select id="age-group" required>
+                <option value="" disabled selected>Оберіть вік</option>
+                <option value="3-5 років">3-5 років</option>
+                <option value="6-8 років">6-8 років</option>
+                <option value="9-10 років">9-10 років</option>
+                <option value="11-13 років">11-13 років</option>
+                <option value="14-16 років">14-16 років</option>
+                <option value="Дорослі">Дорослі</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="course">На що записуєтесь?</label>
+            <select id="course" required>
+                <option value="" disabled selected>Оберіть курс</option>
+                <option value="Англійська мова">Англійська мова</option>
+                <option value="Підготовка до школи">Підготовка до школи</option>
+                <option value="Польська мова">Польська мова</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Зручні дні тижня:</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" name="days" value="Пн"> Понеділок</label>
+                <label class="checkbox-item"><input type="checkbox" name="days" value="Вт"> Вівторок</label>
+                <label class="checkbox-item"><input type="checkbox" name="days" value="Ср"> Середа</label>
+                <label class="checkbox-item"><input type="checkbox" name="days" value="Чт"> Четвер</label>
+                <label class="checkbox-item"><input type="checkbox" name="days" value="Пт"> П'ятниця</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="time">Зручні години</label>
+            <select id="time" required>
+                <option value="" disabled selected>Оберіть проміжок часів</option>
+                <option value="09:00 - 11:00">09:00 - 11:00</option>
+                <option value="12:00 - 15:00">12:00 - 15:00</option>
+                <option value="15:00 - 18:00">15:00 - 18:00</option>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn">Відправити заявку</button>
+    </form>
+</div>
+
+<script>
+const TELEGRAM_BOT_TOKEN = '8814722792:AAHbWVoJgD1OdEHzSDLM8nqYY83SiI3biYg';
+const TELEGRAM_CHAT_ID = '886121455';
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Відправка...';
+    
+    let checkedDays = [];
+    document.querySelectorAll('input[name="days"]:checked').forEach((cb) => {
+        checkedDays.push(cb.value);
+    });
+
+    let message = `🔔 *Нова заявка "Час на мову":*\n\n`;
+    message += `👤 *ПІБ:* ${document.getElementById('fullname').value}\n`;
+    message += `📞 *Телефон:* ${document.getElementById('phone').value}\n`;
+    message += `👶 *Вік:* ${document.getElementById('age-group').value}\n`;
+    message += `📚 *Курс:* ${document.getElementById('course').value}\n`;
+    message += `📅 *Дні:* ${checkedDays.join(', ') || 'Не вказано'}\n`;
+    message += `⏰ *Час:* ${document.getElementById('time').value}`;
+
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            parse_mode: 'Markdown',
+            text: message
+        })
+    })
+    .then(response => {
+        if(response.ok) {
+            alert('Дякуємо! Вашу заявку успішно відправлено.');
+            document.getElementById('orderForm').reset();
+        } else {
+            alert('Помилка відправки. Перевірте, чи запустили ви створеного бота в Telegram.');
+        }
+    })
+    .catch(error => {
+        alert('Сталася помилка зв\'язку.');
+    })
+    .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'Відправити заявку';
+    });
+});
+</script>
+
+</body>
+</html>
